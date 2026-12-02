@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Prediction System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9, #f1f8e9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px rgba(0, 80, 30, 0.12);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            color: #1b5e20;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1.5px solid #dce8dc;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+            background: #f9fcf9;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #2e7d32;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(27, 94, 32, 0.25);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+
+        .result p {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media(max-width: 550px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="icon">🌱</div>
+
+        <h1>Crop Predictor</h1>
+
+        <p>Smart Agriculture | AI-Based Crop Recommendation</p>
+    </div>
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Nitrogen (N)</label>
+                <input type="number" name="N"
+                       placeholder="Enter Nitrogen value"
+                       step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phosphorus (P)</label>
+                <input type="number" name="P"
+                       placeholder="Enter Phosphorus value"
+                       step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label>Potassium (K)</label>
+                <input type="number" name="K"
+                       placeholder="Enter Potassium value"
+                       step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label>Temperature (°C)</label>
+                <input type="number" name="temperature"
+                       placeholder="Enter temperature"
+                       step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label>Humidity (%)</label>
+                <input type="number" name="humidity"
+                       placeholder="Enter humidity"
+                       step="any" required>
+            </div>
+
+            <div class="input-group">
+                <label>Soil pH Level</label>
+                <input type="number" name="ph"
+                       placeholder="Enter soil pH"
+                       step="any" required>
+            </div>
+
+            <div class="input-group full-width">
+                <label>Rainfall (mm)</label>
+                <input type="number" name="rainfall"
+                       placeholder="Enter rainfall"
+                       step="any" required>
+            </div>
+
+        </div>
+
+        <button type="submit">
+            🌾 Predict Best Crop
+        </button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h3>Recommended Crop</h3>
+        <p>{{ prediction }}</p>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        © 2026 Crop Prediction System | Powered by Machine Learning
+    </div>
+
+</div>
+
+</body>
+</html>
